@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your Own Planet Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars" id="stars-container"></div>
+    
+    <header class="app-header">
+        <h1>Planet Simulator</h1>
+        <p class="subtitle">Design, Simulate, and Discover Life</p>
+    </header>
+
+    <main class="simulator-container">
+        <!-- Control Panel -->
+        <section class="panel control-panel">
+            <h2>Planet Creation Panel</h2>
+            
+            <div class="control-group">
+                <label for="planet-size">Planet Size</label>
+                <select id="planet-size">
+                    <option value="small">Small (Moon-like)</option>
+                    <option value="earth" selected>Earth-sized</option>
+                    <option value="giant">Giant (Gas/Ice Giant)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="star-distance">Distance from Star</label>
+                <select id="star-distance">
+                    <option value="close">Close (Scorching)</option>
+                    <option value="habitable" selected>Habitable Zone</option>
+                    <option value="far">Far (Freezing)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="atmosphere-type">Atmosphere</label>
+                <select id="atmosphere-type">
+                    <option value="none">None</option>
+                    <option value="oxygen" selected>Oxygen-Rich</option>
+                    <option value="co2">Carbon Dioxide (Venus-like)</option>
+                    <option value="methane">Methane</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="surface-type">Surface Type</label>
+                <select id="surface-type">
+                    <option value="rocky" selected>Rocky</option>
+                    <option value="ocean">Ocean World</option>
+                    <option value="icy">Icy</option>
+                    <option value="desert">Desert</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="temperature-level">Core/Surface Temperature</label>
+                <select id="temperature-level">
+                    <option value="cold">Cold</option>
+                    <option value="moderate" selected>Moderate</option>
+                    <option value="hot">Hot</option>
+                </select>
+            </div>
+
+            <div class="action-buttons">
+                <button id="btn-random" class="btn btn-secondary">Randomize</button>
+                <button id="btn-reset" class="btn btn-danger">Reset</button>
+                <button id="btn-save" class="btn btn-primary">Save Planet</button>
+            </div>
+            <div id="save-message" class="toast-message">Planet Saved!</div>
+        </section>
+
+        <!-- Visual Display -->
+        <section class="panel visual-panel">
+            <div class="space-environment">
+                <div id="the-planet" class="planet size-earth surface-rocky atmos-oxygen dist-habitable temp-moderate">
+                    <div class="planet-texture"></div>
+                    <div class="planet-atmosphere"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report Panel -->
+        <section class="panel report-panel">
+            <h2>Planet Report</h2>
+            <div class="report-card">
+                <div class="report-item">
+                    <span class="label">Classification</span>
+                    <span id="rep-type" class="value">Rocky Earth-sized</span>
+                </div>
+                <div class="report-item">
+                    <span class="label">Temperature Est.</span>
+                    <span id="rep-temp" class="value">Moderate</span>
+                </div>
+                <div class="report-item">
+                    <span class="label">Atmosphere</span>
+                    <span id="rep-atmos" class="value">Oxygen-Rich</span>
+                </div>
+            </div>
+
+            <div class="habitability-status" id="habitability-card">
+                <h3>Habitability Status</h3>
+                <p id="hab-message" class="status-msg positive">This planet may support life.</p>
+                <ul id="hab-reasons" class="reasons-list">
+                    <!-- Reasons populated by JS -->
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
